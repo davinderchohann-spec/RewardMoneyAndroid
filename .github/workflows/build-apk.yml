@@ -24,7 +24,7 @@ jobs:
       - name: Extract Android project ZIP
         run: |
           mkdir -p source
-          unzip -o RewardMoneyAndroid-ADMOB-TEST.zip -d source
+          unzip -o RewardMoneyAndroid-ADMOB-TEST-FIXED.zip -d source
 
           PROJECT_DIR=$(find source -name settings.gradle -print -quit | xargs dirname)
 
