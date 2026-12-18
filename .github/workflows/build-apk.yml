@@ -24,7 +24,17 @@ jobs:
       - name: Extract Android project ZIP
         run: |
           mkdir -p source
-          unzip -o RewardMoneyAndroid-ADMOB-TEST-FIXED.zip -d source
+
+          ZIP_FILE="RewardMoneyAndroid-ADMOB-TEST-KOTLIN-FIXED.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: ZIP file not found: $ZIP_FILE"
+            echo "Available ZIP files:"
+            ls -la *.zip || true
+            exit 1
+          fi
+
+          unzip -o "$ZIP_FILE" -d source
 
           PROJECT_DIR=$(find source -name settings.gradle -print -quit | xargs dirname)
 
